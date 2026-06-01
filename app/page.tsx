@@ -1,16 +1,29 @@
+import { NavRail } from "@/components/nav-rail"
+import { LeftSidebar } from "@/components/left-sidebar"
+import { TopHeader } from "@/components/top-header"
+import { CenterWorkspace } from "@/components/center-workspace"
+import { RightPanel } from "@/components/right-panel"
+
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center font-sans">
-      <main className="flex w-full max-w-3xl flex-col items-center gap-8 px-6 py-16 text-center sm:items-start sm:text-left">
-        <div className="flex flex-col gap-4">
-          <h1 className="text-4xl font-bold tracking-tight">
-            Open Logic UI
-          </h1>
-          <p className="max-w-md text-lg text-muted-foreground">
-            To get started, send a prompt or modify this page directly.
-          </p>
-        </div>
-      </main>
+    <div className="flex h-screen w-full flex-col overflow-hidden bg-[#0d0d0f]">
+      {/* Top Header */}
+      <TopHeader />
+      
+      {/* Main Content */}
+      <div className="flex flex-1 overflow-hidden">
+        {/* Navigation Rail */}
+        <NavRail />
+        
+        {/* Left Sidebar */}
+        <LeftSidebar />
+        
+        {/* Center Workspace */}
+        <CenterWorkspace />
+        
+        {/* Right Panel */}
+        <RightPanel />
+      </div>
     </div>
-  );
+  )
 }
