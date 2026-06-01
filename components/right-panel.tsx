@@ -8,11 +8,11 @@ export function RightPanel() {
       id: "router", 
       label: "Router", 
       status: "Online", 
-      statusColor: "text-cyan-400", 
+      statusColor: "text-primary", 
       model: "gpt-4-turbo",
       icon: (
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-400/10 border border-cyan-400/20">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-cyan-400">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-muted border border-primary-border">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-primary">
             <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
             <path d="M12 2V6M12 18V22M2 12H6M18 12H22" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
           </svg>
@@ -23,7 +23,7 @@ export function RightPanel() {
       id: "local-model", 
       label: "Local Model", 
       status: "Loaded", 
-      statusColor: "text-cyan-400", 
+      statusColor: "text-primary", 
       model: "Qwen2.5-1.5B",
       icon: (
         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-400/10 border border-purple-400/20">
@@ -38,7 +38,7 @@ export function RightPanel() {
       id: "voice-engine", 
       label: "Voice Engine", 
       status: "Neady", 
-      statusColor: "text-cyan-400", 
+      statusColor: "text-primary", 
       model: "NabanitaNeural",
       icon: (
         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-400/10 border border-red-400/20">
@@ -52,11 +52,11 @@ export function RightPanel() {
       id: "ocr-engine", 
       label: "OCR Engine", 
       status: "Ready", 
-      statusColor: "text-cyan-400", 
+      statusColor: "text-primary", 
       model: "RapidGCR",
       icon: (
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1e1e1e] border border-white/10">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-[#737373]">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-icon-bg border border-border">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-foreground-muted">
             <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2"/>
             <path d="M7 7H9M15 7H17M7 17H9M15 17H17" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
           </svg>
@@ -94,14 +94,14 @@ export function RightPanel() {
   ]
 
   return (
-    <div className="flex h-full w-[240px] flex-col gap-4 p-4">
+    <div className="flex h-full w-[240px] flex-col gap-4 p-4 bg-background">
       {/* System Status Card */}
-      <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
+      <div className="rounded-xl border border-border bg-card p-4">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-sm font-medium text-[#e5e5e5]">System Status</h3>
+          <h3 className="text-sm font-medium text-foreground">System Status</h3>
           <div className="flex items-center gap-1.5">
-            <div className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-            <span className="text-xs text-cyan-400">All Good</span>
+            <div className="h-1.5 w-1.5 rounded-full bg-primary" />
+            <span className="text-xs text-primary">All Good</span>
           </div>
         </div>
         <div className="space-y-3">
@@ -109,14 +109,14 @@ export function RightPanel() {
             <div key={item.id} className="flex items-center gap-3">
               {item.icon}
               <div className="flex-1 min-w-0">
-                <p className="text-[13px] text-[#e5e5e5]">{item.label}</p>
+                <p className="text-[13px] text-foreground">{item.label}</p>
               </div>
               <div className="text-right">
                 <div className="flex items-center gap-1">
-                  <div className={`h-1.5 w-1.5 rounded-full ${item.id === "groq" ? "bg-green-400" : "bg-cyan-400"}`} />
+                  <div className={`h-1.5 w-1.5 rounded-full ${item.id === "groq" ? "bg-green-400" : "bg-primary"}`} />
                   <span className={`text-xs ${item.statusColor}`}>{item.status}</span>
                 </div>
-                <p className="text-[10px] text-[#525252]">{item.model}</p>
+                <p className="text-[10px] text-foreground-subtle">{item.model}</p>
               </div>
             </div>
           ))}
@@ -124,38 +124,38 @@ export function RightPanel() {
       </div>
 
       {/* Quick Actions Card */}
-      <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
+      <div className="rounded-xl border border-border bg-card p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-sm font-medium text-[#e5e5e5]">Quick Actions</h3>
-          <ChevronUp className="h-4 w-4 text-[#525252]" />
+          <h3 className="text-sm font-medium text-foreground">Quick Actions</h3>
+          <ChevronUp className="h-4 w-4 text-foreground-subtle" />
         </div>
         <div className="space-y-1">
           {quickActions.map((action) => (
             <button
               key={action.id}
-              className="flex w-full items-center gap-3 rounded-lg px-2 py-2.5 text-left transition-colors hover:bg-white/[0.03]"
+              className="flex w-full items-center gap-3 rounded-lg px-2 py-2.5 text-left transition-colors hover:bg-hover"
             >
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.04]">
-                <action.icon className="h-4 w-4 text-[#737373]" />
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-muted">
+                <action.icon className="h-4 w-4 text-foreground-muted" />
               </div>
-              <span className="flex-1 text-[13px] text-[#a3a3a3]">{action.label}</span>
-              <ChevronRight className="h-4 w-4 text-[#525252]" />
+              <span className="flex-1 text-[13px] text-foreground-secondary">{action.label}</span>
+              <ChevronRight className="h-4 w-4 text-foreground-subtle" />
             </button>
           ))}
         </div>
       </div>
 
       {/* Usage Overview Card */}
-      <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
-        <h3 className="mb-3 text-sm font-medium text-[#e5e5e5]">Usage Overview</h3>
+      <div className="rounded-xl border border-border bg-card p-4">
+        <h3 className="mb-3 text-sm font-medium text-foreground">Usage Overview</h3>
         <div className="space-y-3">
           {usageMetrics.map((metric, index) => (
             <div key={index}>
               <div className="mb-1 flex items-center justify-between">
-                <span className="text-[11px] text-[#737373]">{metric.label}</span>
-                <span className="text-[11px] text-[#a3a3a3]">{metric.value}</span>
+                <span className="text-[11px] text-foreground-muted">{metric.label}</span>
+                <span className="text-[11px] text-foreground-secondary">{metric.value}</span>
               </div>
-              <div className="h-1 overflow-hidden rounded-full bg-white/[0.06]">
+              <div className="h-1 overflow-hidden rounded-full bg-hover-elevated">
                 <div
                   className={`h-full rounded-full ${metric.color}`}
                   style={{ width: `${metric.percentage}%` }}

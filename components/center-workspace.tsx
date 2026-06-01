@@ -14,19 +14,19 @@ export function CenterWorkspace() {
   ]
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="flex flex-1 flex-col bg-background">
       {/* Top Section with Shortcut Card */}
       <div className="flex flex-1 flex-col items-center justify-start pt-4">
         {/* Toggle Icon */}
         <div className="mb-4">
-          <button className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-2 text-[#525252] hover:text-[#737373]">
+          <button className="rounded-lg border border-border bg-card p-2 text-foreground-subtle hover:text-foreground-muted">
             <PanelToggle />
           </button>
         </div>
 
         {/* Shortcut Card */}
-        <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] px-6 py-5 backdrop-blur-sm">
-          <p className="mb-4 text-center text-sm text-[#a3a3a3]">
+        <div className="rounded-xl border border-border bg-card px-6 py-5 backdrop-blur-sm">
+          <p className="mb-4 text-center text-sm text-foreground-secondary">
             Ask me anything or use the shortcuts below
           </p>
           <div className="flex items-center gap-2">
@@ -35,8 +35,8 @@ export function CenterWorkspace() {
                 key={shortcut.id}
                 className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
                   shortcut.active
-                    ? "bg-cyan-400/10 text-cyan-400 border border-cyan-400/20"
-                    : "border border-white/[0.08] bg-white/[0.02] text-[#a3a3a3] hover:bg-white/[0.04]"
+                    ? "bg-primary-muted text-primary border border-primary-border"
+                    : "border border-border bg-card text-foreground-secondary hover:bg-hover"
                 }`}
               >
                 <shortcut.icon className="h-4 w-4" />
@@ -49,34 +49,34 @@ export function CenterWorkspace() {
 
       {/* Bottom Composer */}
       <div className="p-4">
-        <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 backdrop-blur-sm">
+        <div className="rounded-xl border border-border bg-card p-4 backdrop-blur-sm">
           {/* Input Area */}
           <div className="mb-3">
             <input
               type="text"
               placeholder="Type a message or command..."
-              className="w-full bg-transparent text-sm text-[#a3a3a3] placeholder:text-[#525252] focus:outline-none"
+              className="w-full bg-transparent text-sm text-foreground-secondary placeholder:text-foreground-subtle focus:outline-none"
             />
           </div>
 
           {/* Tools Row */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1">
-              <button className="rounded-lg p-2 text-[#525252] transition-colors hover:bg-white/[0.03] hover:text-[#737373]">
+              <button className="rounded-lg p-2 text-foreground-subtle transition-colors hover:bg-hover hover:text-foreground-muted">
                 <Plus className="h-4 w-4" />
               </button>
-              <button className="rounded-lg p-2 text-[#525252] transition-colors hover:bg-white/[0.03] hover:text-[#737373]">
+              <button className="rounded-lg p-2 text-foreground-subtle transition-colors hover:bg-hover hover:text-foreground-muted">
                 <Paperclip className="h-4 w-4" />
               </button>
-              <button className="rounded-lg p-2 text-[#525252] transition-colors hover:bg-white/[0.03] hover:text-[#737373]">
+              <button className="rounded-lg p-2 text-foreground-subtle transition-colors hover:bg-hover hover:text-foreground-muted">
                 <Smile className="h-4 w-4" />
               </button>
-              <button className="rounded-lg p-2 text-[#525252] transition-colors hover:bg-white/[0.03] hover:text-[#737373]">
+              <button className="rounded-lg p-2 text-foreground-subtle transition-colors hover:bg-hover hover:text-foreground-muted">
                 <span className="text-sm">/</span>
               </button>
             </div>
             <div className="flex items-center gap-2">
-              <button className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.04] text-[#a3a3a3] transition-colors hover:bg-white/[0.06]">
+              <button className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-foreground-secondary transition-colors hover:bg-hover-elevated">
                 <Mic className="h-5 w-5" />
               </button>
               <button className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-red-500 to-orange-500 text-white">
@@ -88,19 +88,19 @@ export function CenterWorkspace() {
 
         {/* Dropdowns Row */}
         <div className="mt-3 flex items-center gap-2">
-          <button className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-xs text-[#a3a3a3] transition-colors hover:bg-white/[0.04]">
-            <div className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+          <button className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs text-foreground-secondary transition-colors hover:bg-hover">
+            <div className="h-1.5 w-1.5 rounded-full bg-primary" />
             <span>Agent</span>
-            <ChevronDown className="h-3 w-3 text-[#525252]" />
+            <ChevronDown className="h-3 w-3 text-foreground-subtle" />
           </button>
-          <button className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-xs text-[#a3a3a3] transition-colors hover:bg-white/[0.04]">
+          <button className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs text-foreground-secondary transition-colors hover:bg-hover">
             <div className="h-4 w-4 rounded bg-gradient-to-br from-cyan-400 to-green-400" />
             <span>GPT 5.5 Codex</span>
-            <ChevronDown className="h-3 w-3 text-[#525252]" />
+            <ChevronDown className="h-3 w-3 text-foreground-subtle" />
           </button>
-          <button className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-xs text-[#a3a3a3] transition-colors hover:bg-white/[0.04]">
+          <button className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs text-foreground-secondary transition-colors hover:bg-hover">
             <span>Default</span>
-            <ChevronDown className="h-3 w-3 text-[#525252]" />
+            <ChevronDown className="h-3 w-3 text-foreground-subtle" />
           </button>
         </div>
       </div>
